@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="utf-8">
 
     <title>Kieee's Portal Hub</title>
     <meta content="Kieee's Portal Hub" property="og:title" />
     <meta content="Just some queer trash that does nerd shit." property="og:description" />
     <meta content="https://thecyaniteproject.github.io/" property="og:url" />
-    <meta content="/resources/chipi.gif" property="og:image" />
+    <meta content="https://thecyaniteproject.github.io/resources/chipi.gif" property="og:image" />
     <meta content="#FFB6C1" data-react-helmet="true" name="theme-color" />
 
     <link rel="stylesheet" href="style.css">
@@ -16,7 +17,7 @@
         <div class="main">
             <div class="submain">
 
-                <video autoplay muted loop id="videobackground">
+                <video autoplay muted loop playsinline id="videobackground">
                     <source src="https://static1.e621.net/data/57/29/572992fa364f8eae7b654b12396ab9c2.webm" type="video/webm">
                 </video>
 
@@ -24,7 +25,7 @@
                     Kieee's Portal Hub
                 </p>
 
-                <img class="profileimage" src="/resources/chipi.gif">
+                <img class="profileimage" src="resources/chipi.gif">
 
                 <p class="message">
                     Just some queer trash that does nerd shit. I work with Unity a lot, and research Generative AI.
@@ -34,15 +35,15 @@
                 </p>
 
                 <div class="links">
-                    <div class="github" onclick="window.open('http://discordapp.com/users/487780851267010560','_blank')">
-                        <img class="github-profile-image" src="/resources/Discord_Profile.png">
+                    <div class="github" onclick="window.open('https://discord.com/users/487780851267010560','_blank')">
+                        <img class="github-profile-image" data-profile="discord" alt="" src="resources/Discord_Profile.png">
                         <p class="github-text">
                             Discord
                         </p>
                     </div>
 
                     <div class="github" onclick="window.open('https://vrchat.com/home/user/usr_1c793e88-9ba9-4a21-aa80-6bad9662740a','_blank')">
-                        <img class="github-profile-image" src="https://api.vrchat.cloud/api/1/image/file_fb01f948-34ae-456b-a2dc-60a5a60ee1fd/2/256">
+                        <img class="github-profile-image" data-profile="vrchat" alt="" src="https://api.vrchat.cloud/api/1/image/file_fb01f948-34ae-456b-a2dc-60a5a60ee1fd/2/256">
                         <p class="github-text">
                             VRChat
                         </p>
@@ -51,14 +52,14 @@
 
                 <div class="links">
                     <div class="github" onclick="window.open('https://www.youtube.com/channel/UC66JInudNOz4e5tk8FdnK1w','_blank')">
-                        <img class="github-profile-image" src="https://yt3.ggpht.com/ytc/APkrFKZv2xJBAewf_StFWPCRC05SsnVIf28glbvdojeqrg=s600-c-k-c0x00ffffff-no-rj-rp-mo">
+                        <img class="github-profile-image" data-profile="youtube" alt="" src="https://yt3.ggpht.com/ytc/APkrFKZv2xJBAewf_StFWPCRC05SsnVIf28glbvdojeqrg=s600-c-k-c0x00ffffff-no-rj-rp-mo">
                         <p class="github-text">
                             YouTube
                         </p>
                     </div>
 
                     <div class="github" onclick="window.open('https://www.twitch.tv/kieee','_blank')">
-                        <img class="github-profile-image" src="https://yt3.ggpht.com/ytc/APkrFKZv2xJBAewf_StFWPCRC05SsnVIf28glbvdojeqrg=s600-c-k-c0x00ffffff-no-rj-rp-mo">
+                        <img class="github-profile-image" data-profile="twitch" alt="" src="https://yt3.ggpht.com/ytc/APkrFKZv2xJBAewf_StFWPCRC05SsnVIf28glbvdojeqrg=s600-c-k-c0x00ffffff-no-rj-rp-mo">
                         <p class="github-text">
                             Twitch
                         </p>
@@ -67,14 +68,14 @@
 
                 <div class="links">
                     <div class="github" onclick="window.open('https://github.com/TheCyaniteProject','_blank')">
-                        <img class="github-profile-image" src="https://avatars.githubusercontent.com/u/26806429">
+                        <img class="github-profile-image" data-profile="github" alt="" src="https://avatars.githubusercontent.com/u/26806429">
                         <p class="github-text">
                             GitHub
                         </p>
                     </div>
 
-                    <div class="github" onclick="window.open('https://steamcommunity.com/id/kieeeshadow/,'_blank')">
-                        <img class="github-profile-image" src="https://avatars.akamai.steamstatic.com/3ad17116bf7c5027e2b2f131bf978dac579af0cf_full.jpg">
+                    <div class="github" onclick="window.open('https://steamcommunity.com/id/kieeeshadow/','_blank')">
+                        <img class="github-profile-image" data-profile="steam" alt="" src="https://avatars.akamai.steamstatic.com/3ad17116bf7c5027e2b2f131bf978dac579af0cf_full.jpg">
                         <p class="github-text">
                             Steam
                         </p>
@@ -83,30 +84,21 @@
 
                 <div class="links">
                     <div class="github" onclick="window.open('https://www.reddit.com/user/KieShadowalker/','_blank')">
-                        <img class="github-profile-image" src="/resources/Discord_Profile.png">
+                        <img class="github-profile-image" data-profile="reddit" alt="" src="resources/Discord_Profile.png">
                         <p class="github-text">
                             Reddit
                         </p>
                     </div>
 
-<!--                     <div class="github" onclick="window.open('https://steamcommunity.com/id/kieeeshadow/,'_blank')">
-                        <img class="github-profile-image" src="https://avatars.akamai.steamstatic.com/3ad17116bf7c5027e2b2f131bf978dac579af0cf_full.jpg">
-                        <p class="github-text">
-                            Steam
-                        </p>
-                    </div> -->
+
                 </div>
 
                 <p class="info" id="info">
-                    Time since last gay thought | 0 days &#183; 0 minutes &#183; 18 seconds ago
+                    Time since last gay thought | 0 days &#183; 0 minutes &#183; 0 seconds ago
                 </p>
             </div>
         </div>
-        <script>
-            const info = document.getElementById("info");
-            // TODO add function
-            info.textContent = "Time since last gay thought | 0 days & 0 minutes & 17 seconds ago";
-        </script>
+        <script src="portal.js" defer></script>
 
     </body>
 </html>

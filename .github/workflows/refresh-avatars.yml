@@ -1,0 +1,39 @@
+name: Refresh profile images
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/refresh-avatars.py
+      - .github/workflows/refresh-avatars.yml
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-profile-images
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Refresh avatar URLs
+        env:
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: python3 .github/refresh-avatars.py
+      - name: Publish changed URLs
+        run: |
+          git add resources/avatars.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh profile images"
+          git push origin HEAD:main
