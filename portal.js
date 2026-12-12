@@ -16,23 +16,3 @@ function updateTimer() {
 
 updateTimer();
 setInterval(updateTimer, 100);
-
-async function refreshAvatars() {
-    const response = await fetch(
-        "https://raw.githubusercontent.com/TheCyaniteProject/thecyaniteproject.github.io/main/resources/avatars.json",
-        { cache: "no-cache" },
-    );
-    if (!response.ok) return;
-
-    const avatars = await response.json();
-    for (const image of document.querySelectorAll("[data-profile]")) {
-        const url = avatars[image.dataset.profile];
-        if (typeof url !== "string" || !url.startsWith("https://") || image.src === url) continue;
-
-        const fallback = image.src;
-        image.addEventListener("error", () => { image.src = fallback; }, { once: true });
-        image.src = url;
-    }
-}
-
-refreshAvatars().catch(() => { /* Keep the existing images if the refresh fails. */ });
